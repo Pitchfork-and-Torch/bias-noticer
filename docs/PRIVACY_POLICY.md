@@ -1,7 +1,7 @@
 # Privacy Policy - Bias Noticer (suggested store text)
 
 **Last updated:** 2026-09-01  
-**Product version:** 2.1.2
+**Product version:** 2.1.3
 
 Bias Noticer ("the Extension") is a browser extension that helps users analyze rhetorical techniques in web content.
 

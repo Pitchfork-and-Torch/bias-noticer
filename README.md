@@ -6,7 +6,7 @@
 
 [![Live](https://img.shields.io/badge/demo-jonbailey.xyz%2Fbias-noticer-111111)](https://jonbailey.xyz/bias-noticer/)
 [![Store](https://img.shields.io/badge/store-Chrome%20Web%20Store-1a1a1a)](https://chromewebstore.google.com/detail/bias-noticer/fomgclbljaghhlnnemplpobaipegkkfc)
-[![Version](https://img.shields.io/badge/version-2.1.2-1a1a1a)](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest)
+[![Version](https://img.shields.io/badge/version-2.1.3-1a1a1a)](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest)
 
 Privacy-first Chrome / Chromium extension that acts like critical-reading sunglasses: it highlights **rhetorical techniques** and framing choices in news and long-form writing. It never censors a page, never sells your data, and never hands down a partisan "bias score."
 
