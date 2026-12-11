@@ -152,7 +152,7 @@ const RULES: Rule[] = [
     confidence: 0.5,
     explanation: "Cascade claim may skip intermediate causal steps.",
     detailed:
-      "Inevitability language needs a evidenced chain from step A to extreme Z.",
+      "Inevitability language needs an evidenced chain from step A to extreme Z.",
     counter: "List each required step and demand evidence for the chain.",
     alt: "Argue each causal step or drop inevitability language.",
   },

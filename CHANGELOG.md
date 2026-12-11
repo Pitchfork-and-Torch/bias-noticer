@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.3 - Labels and small fixes (2026-12-10)
+
+Patch on 2.1.2. Detection, permissions, and the letter-grade scale are unchanged.
+
+### Fixes
+- The privacy page and the share-card template still said 2.1.1. They now match the extension version.
+- Slippery-slope notes said "a evidenced chain". They now say "an evidenced chain".
+- Popup previous and next signal buttons have names for screen readers. Scan progress exposes a progress bar.
+- Product pages: footer text is easier to read, keyboard focus is visible, and the privacy and support pages include the share image.
+
+### Version
+- `package.json`, the in-app label, the README badge, this changelog, and the site labels say **2.1.3**.
+
 ## 2.1.2 - Card refresh (2026-10-11)
 
 The shades infographic prints 2.1.2. It had been left on v2.0.

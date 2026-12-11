@@ -868,6 +868,8 @@ export function SidePanelApp() {
             <button
               className="bn-btn-primary px-2.5 py-1.5 text-xs"
               disabled={busy}
+              aria-busy={busy}
+              aria-label={busy ? "Scanning" : analysis ? "Re-scan" : "Scan"}
               onClick={() => void analyze(false)}
             >
               {busy ? "..." : analysis ? "Re-scan" : "Scan"}

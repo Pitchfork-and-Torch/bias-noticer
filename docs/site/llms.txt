@@ -1,10 +1,11 @@
 # Bias Noticer - https://jonbailey.xyz/bias-noticer/
 
-> Privacy-first critical-reading Chrome extension (v2.1.2). Multi-pass rhetorical technique detection, Signal Radar 2.0, Technique Academy 2.0, research briefs, local grades-card export (PNG/JPEG). Not a left/right meter. Not a paywall bypass.
+> Privacy-first critical-reading Chrome extension (v2.1.3). Multi-pass rhetorical technique detection, Signal Radar 2.0, Technique Academy 2.0, research briefs, local grades-card export (PNG/JPEG). Not a left/right meter. Not a paywall bypass.
 
 ## Quick answers (AEO)
 
 - **What is Bias Noticer?** A free open-source browser extension that highlights rhetorical framing techniques (loaded language, omission, source selection, etc.) in news and long-form writing.
+- **What's new in v2.1.3?** Privacy page and share-card template match the extension version (they had been left on 2.1.1). Slippery-slope notes say "an evidenced chain". Popup previous/next buttons and scan progress are named for assistive tech. Privacy and support pages include the share image. Permissions unchanged: no extra hosts.
 - **What's new in v2.1.2?** The public card prints 2.1.2. Behavior is unchanged: neutrality 0 stays 0 (Grok parse no longer collapses 0 to 50). Local calibration applies on the heuristic path. Production gold suite 20/20. Permissions unchanged: no extra hosts.
 - **What's new in v2.1.0?** Local grades-card export (PNG/JPEG) you can attach to a tweet - rendered on-device, no article-text upload. Product-page AEO (`llms.txt`, share card, install hop). Docs aligned with the Chrome Web Store listing. Permissions unchanged: no extra hosts.
 - **What's in v2.0?** Multi-pass analysis engine, Signal Radar 2.0, Technique Academy 2.0, premium research briefs, side-by-side compare, local calibration from feedback.
@@ -46,5 +47,5 @@
 - Releases: https://github.com/Pitchfork-and-Torch/bias-noticer/releases
 - Musician site (host): https://jonbailey.xyz/
 
-# refreshed: 2026-09-18
-# extension: 2.1.2
+# refreshed: 2026-12-10
+# extension: 2.1.3

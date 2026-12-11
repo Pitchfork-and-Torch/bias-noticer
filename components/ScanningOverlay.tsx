@@ -40,7 +40,14 @@ export function ScanningOverlay({
             <p className="mt-0.5 text-[11px] text-slate-500">
               Extracting · analyzing · preparing highlights
             </p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div
+              className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+              role="progressbar"
+              aria-label="Scan progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={p}
+            >
               <div
                 className="h-full rounded-full bg-gradient-to-r from-brand-600 via-cyan-400 to-brand-400 transition-all duration-500"
                 style={{ width: `${p}%` }}

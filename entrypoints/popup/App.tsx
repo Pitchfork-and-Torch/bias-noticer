@@ -309,7 +309,14 @@ export function PopupApp() {
             <span>{progress.message || progress.stage}</span>
             <span>{progress.percent ?? 0}%</span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+          <div
+            className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+            role="progressbar"
+            aria-label="Scan progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.max(0, Math.min(100, progress.percent ?? 30))}
+          >
             <div
               className="h-full rounded-full bg-brand-500 transition-all"
               style={{ width: `${progress.percent ?? 30}%` }}
@@ -413,6 +420,7 @@ export function PopupApp() {
             <button
               className="bn-btn-secondary px-2"
               title="Previous signal (Alt+[)"
+              aria-label="Previous signal"
               onClick={() => void nav(-1)}
             >
               ‹
@@ -420,6 +428,7 @@ export function PopupApp() {
             <button
               className="bn-btn-secondary px-2"
               title="Next signal (Alt+])"
+              aria-label="Next signal"
               onClick={() => void nav(1)}
             >
               ›

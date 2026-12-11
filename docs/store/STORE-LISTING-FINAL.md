@@ -11,7 +11,7 @@
 | **Privacy (repo copy)** | https://github.com/Pitchfork-and-Torch/bias-noticer/blob/main/docs/PRIVACY_POLICY.md |
 | **Source / releases** | https://github.com/Pitchfork-and-Torch/bias-noticer/releases |
 | **Chrome Web Store** | https://chromewebstore.google.com/detail/bias-noticer/fomgclbljaghhlnnemplpobaipegkkfc |
-| **Listing version** | 2.1.2 (upload zip; CWS is not auto-published) |
+| **Listing version** | 2.1.3 (upload zip; CWS is not auto-published) |
 
 ## Single purpose statement
 
