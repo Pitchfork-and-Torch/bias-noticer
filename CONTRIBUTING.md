@@ -13,6 +13,7 @@ Thanks for helping people read more carefully.
 ## Dev setup
 
 ```bash
+# Node.js 22 or newer
 npm install
 npm run dev
 ```

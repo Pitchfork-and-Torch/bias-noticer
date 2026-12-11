@@ -2,7 +2,8 @@
 
 ## Stack
 
-- **WXT** - MV3 extension framework  
+- **Node.js 22 or newer** - required by WXT 0.21
+- **WXT 0.21** - MV3 extension framework. Vite is a direct dev dependency (WXT no longer bundles it). `web-ext` is not installed: `npm run dev` rebuilds the extension and does not launch a browser. Load `.output/chrome-mv3-dev` yourself. `giget` is pinned to 3.3.1 so the build tool does not install the vulnerable `tar` 6 line.
 - **React 18** - popup, side panel, options  
 - **TypeScript** - strict  
 - **Tailwind CSS** - UI  
@@ -13,7 +14,7 @@
 
 | Command | Purpose |
 |---------|---------|
-| `npm run dev` | Chrome dev build + reload |
+| `npm run dev` | Chrome dev build + reload. Does not open a browser (see Stack). |
 | `npm run build` | Production Chrome build |
 | `npm run zip` | Store-ready zip |
 | `npm run compile` | `tsc --noEmit` |
