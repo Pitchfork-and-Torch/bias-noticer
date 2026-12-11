@@ -104,6 +104,7 @@ Store version lags GitHub until a human uploads the next zip. We cannot auto-pub
 ```bash
 git clone https://github.com/Pitchfork-and-Torch/bias-noticer.git
 cd bias-noticer
+# Node.js 22 or newer
 npm install
 npm run build
 ```
@@ -132,8 +133,9 @@ Load unpacked from `.output/chrome-mv3`.
 ## Development
 
 ```bash
+# Node.js 22 or newer
 npm install
-npm run dev      # WXT + HMR
+npm run dev      # WXT + HMR. Load .output/chrome-mv3-dev yourself.
 npm run build    # production MV3
 npm run compile  # tsc --noEmit
 npm run zip      # packaged zip via WXT

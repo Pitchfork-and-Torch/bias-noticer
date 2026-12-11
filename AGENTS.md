@@ -8,7 +8,7 @@ Chrome MV3 extension (WXT + React + TypeScript + Tailwind) that highlights rheto
 
 ```bash
 npm install
-npm run dev      # load .output/chrome-mv3-dev in chrome://extensions
+npm run dev      # does not launch a browser; load .output/chrome-mv3-dev in chrome://extensions
 npm run build
 npm run zip
 ```
