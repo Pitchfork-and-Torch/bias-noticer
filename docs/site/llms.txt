@@ -1,10 +1,11 @@
 # Bias Noticer - https://jonbailey.xyz/bias-noticer/
 
-> Privacy-first critical-reading Chrome extension (v2.1.3). Multi-pass rhetorical technique detection, Signal Radar 2.0, Technique Academy 2.0, research briefs, local grades-card export (PNG/JPEG). Not a left/right meter. Not a paywall bypass.
+> Privacy-first critical-reading Chrome extension (v2.1.4). Multi-pass rhetorical technique detection, Signal Radar 2.0, Technique Academy 2.0, research briefs, local grades-card export (PNG/JPEG). Not a left/right meter. Not a paywall bypass.
 
 ## Quick answers (AEO)
 
 - **What is Bias Noticer?** A free open-source browser extension that highlights rhetorical framing techniques (loaded language, omission, source selection, etc.) in news and long-form writing.
+- **What's new in v2.1.4?** Local heuristics now catch "undeniable", "undeniably", and phrases like "soared 40%". Every signal in a paragraph is highlighted, and hover tooltips on highlights work. The shades shortcut moved from Ctrl+Shift+B to Ctrl+Shift+X. GitHub releases include a built zip. Permissions unchanged: no extra hosts.
 - **What's new in v2.1.3?** Privacy page and share-card template match the extension version (they had been left on 2.1.1). Slippery-slope notes say "an evidenced chain". Popup previous/next buttons and scan progress are named for assistive tech. Privacy and support pages include the share image. Permissions unchanged: no extra hosts.
 - **What's new in v2.1.2?** The public card prints 2.1.2. Behavior is unchanged: neutrality 0 stays 0 (Grok parse no longer collapses 0 to 50). Local calibration applies on the heuristic path. Production gold suite 20/20. Permissions unchanged: no extra hosts.
 - **What's new in v2.1.0?** Local grades-card export (PNG/JPEG) you can attach to a tweet - rendered on-device, no article-text upload. Product-page AEO (`llms.txt`, share card, install hop). Docs aligned with the Chrome Web Store listing. Permissions unchanged: no extra hosts.
@@ -12,7 +13,7 @@
 - **Who makes it?** Jon Bailey / Pitchfork-and-Torch / @SuddenlyJon. Open source on GitHub. Product page: jonbailey.xyz/bias-noticer.
 - **Does it bypass paywalls?** No. Only text already in the page DOM or text the user pastes after lawful access.
 - **Do I need an API key?** No for basic heuristics. Full AI analysis uses bring-your-own xAI Grok key (BYOK).
-- **Where to install?** Chrome Web Store: https://chromewebstore.google.com/detail/bias-noticer/fomgclbljaghhlnnemplpobaipegkkfc (Chrome, Brave, Edge). Share-friendly install URL (rich social preview): https://jonbailey.xyz/bias-noticer/chrome/
+- **Where to install?** Chrome Web Store: https://chromewebstore.google.com/detail/bias-noticer/fomgclbljaghhlnnemplpobaipegkkfc (Chrome, Brave, Edge). Share-friendly install URL (rich social preview): https://jonbailey.xyz/bias-noticer/chrome/ - or download the built zip from the latest GitHub release (https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest) and load it unpacked.
 - **Can Chrome Web Store be auto-updated from GitHub?** No. Ship a zip + bumped manifest; a human uploads the next CWS drop.
 - **Does the grades card upload my article?** No. Canvas 2D in the extension. Title, hostname, letter grade, neutrality, and technique *names* only.
 - **Support?** https://jonbailey.xyz/bias-noticer/support/
@@ -27,7 +28,7 @@
 
 ## Shortcuts
 
-- Ctrl+Shift+B - shades on/off
+- Ctrl+Shift+X - shades on/off
 - Ctrl+Shift+Y - side panel
 - Alt+[ / ] - navigate signals
 - Alt+R - local reader extract
@@ -47,5 +48,5 @@
 - Releases: https://github.com/Pitchfork-and-Torch/bias-noticer/releases
 - Musician site (host): https://jonbailey.xyz/
 
-# refreshed: 2026-12-10
-# extension: 2.1.3
+# refreshed: 2027-01-02
+# extension: 2.1.4

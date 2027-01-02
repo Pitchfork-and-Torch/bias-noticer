@@ -2,7 +2,8 @@
 
 ## Stack
 
-- **WXT** - MV3 extension framework  
+- **Node.js 22 or newer** - required by WXT 0.21  
+- **WXT 0.21** - MV3 extension framework. Vite is a direct dev dependency (WXT no longer bundles it). `web-ext` is not installed: `npm run dev` rebuilds the extension and does not launch a browser. Load `.output/chrome-mv3-dev` yourself. `giget` is pinned to 3.3.1 so the build tool does not install the vulnerable `tar` 6 line. `domutils` is overridden to `^4.1.2` because `linkedom` still depends on `htmlparser2` 10, which pins a vulnerable `domutils` 3 and only re-exports it.  
 - **React 18** - popup, side panel, options  
 - **TypeScript** - strict  
 - **Tailwind CSS** - UI  
@@ -13,14 +14,18 @@
 
 | Command | Purpose |
 |---------|---------|
-| `npm run dev` | Chrome dev build + reload |
+| `npm run dev` | Chrome dev build + reload. Does not open a browser (see Stack). |
 | `npm run build` | Production Chrome build |
-| `npm run zip` | Store-ready zip |
 | `npm run compile` | `tsc --noEmit` |
 | `npm run validate` | Vision + gold + version + score/calibration smokes |
-| `npm run validate:score` | Production scoring, calibration, merge, gold-heuristic suite |
+| `npm run validate:score` | Production scoring, calibration, merge, gold-heuristic suite, heuristic pattern regressions |
 | `npm run zip` | Store-ready Chrome zip (human CWS upload) |
 | `npm run dev:firefox` | Firefox target |
+
+## CI and GitHub releases
+
+- `.github/workflows/ci.yml` runs `npm ci`, `npm run compile`, `npm run validate`, and `npm run build` on pull requests and pushes to `main`.
+- `.github/workflows/release.yml` runs when a GitHub release is published. It builds the tagged commit and attaches `bias-noticer-<version>-chrome.zip` to the release. The tag must be `v<version>` and match `package.json`, or the workflow fails without attaching anything. It does not publish to the Chrome Web Store.
 
 ## Message protocol
 
@@ -66,3 +71,4 @@ See [GRADES.md](./GRADES.md) and the infographic under `docs/assets/infographic-
 - [ ] Screenshots  
 - [ ] No secrets in zip  
 - [ ] Human CWS upload - see [`store/CWS-DROP.md`](./store/CWS-DROP.md)  
+- [ ] Publish a GitHub release tagged `v<version>` to attach the built zip  

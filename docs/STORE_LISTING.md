@@ -36,7 +36,7 @@ Inspired by the sunglasses from the film They Live - not as a cartoon filter, bu
 • Hosts: current-page http(s) + api.x.ai only
 
 **Keyboard**
-• Ctrl/Cmd+Shift+B - toggle shades
+• Ctrl/Cmd+Shift+X - toggle shades
 • Ctrl/Cmd+Shift+Y - open side panel
 
 AI-assisted analysis is not infallible. Use it to sharpen your judgment - not replace it.

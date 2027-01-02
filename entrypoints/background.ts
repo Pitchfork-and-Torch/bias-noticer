@@ -145,11 +145,19 @@ export default defineBackground(() => {
     }
   });
 
-  chrome.commands.onCommand.addListener(async (command) => {
-    const [tab] = await chrome.tabs.query({
-      active: true,
-      lastFocusedWindow: true,
-    });
+  chrome.commands.onCommand.addListener(async (command, commandTab) => {
+    // sidePanel.open() only works while the keypress still counts as a user
+    // gesture, so call it before the first await.
+    const openNow =
+      commandTab?.id != null &&
+      (command === "open-side-panel" ||
+        (command === "toggle-analysis" && !getTabAnalysis(commandTab.id)));
+    if (openNow) openSidePanelFromCommand(commandTab);
+    if (openNow && command === "open-side-panel") return;
+
+    const tab =
+      commandTab ??
+      (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
     if (!tab?.id) return;
     if (command === "toggle-analysis") {
       const existing = getTabAnalysis(tab.id);
@@ -161,14 +169,12 @@ export default defineBackground(() => {
           .sendMessage(tab.id, { type: "CLEAR_HIGHLIGHTS" })
           .catch(() => {});
       } else {
-        // Never fail analysis because panel open failed
         try {
           await runAnalysisForTab(tab.id, false);
         } catch (e) {
           console.warn("toggle-analysis failed", e);
         }
-        // Soft-open: keyboard command is a valid gesture on most Chromium builds
-        await openSidePanel(tab.id);
+        if (!openNow) await openSidePanel(tab.id);
       }
     } else if (command === "open-side-panel") {
       await openSidePanel(tab.id);
@@ -224,6 +230,18 @@ export default defineBackground(() => {
     autoScanTimers.set(tabId, handle);
   });
 });
+
+/** Open the side panel synchronously from a keyboard command handler. */
+function openSidePanelFromCommand(tab: chrome.tabs.Tab) {
+  if (!chrome.sidePanel?.open || typeof tab.windowId !== "number") return;
+  try {
+    chrome.sidePanel
+      .open({ windowId: tab.windowId })
+      .catch((e) => console.warn("sidePanel.open failed", e));
+  } catch (e) {
+    console.warn("sidePanel.open failed", e);
+  }
+}
 
 /**
  * Open the side panel for a tab. Prefer windowId (more reliable on some

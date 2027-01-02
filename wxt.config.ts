@@ -46,10 +46,12 @@ export default defineConfig({
       default_path: "sidepanel.html",
     },
     commands: {
+      // Chrome will not assign a key it already uses (Ctrl+Shift+B toggles
+      // the bookmarks bar). Ctrl/Cmd+Shift+X is free in Chrome, Edge, and Brave.
       "toggle-analysis": {
         suggested_key: {
-          default: "Ctrl+Shift+B",
-          mac: "Command+Shift+B",
+          default: "Ctrl+Shift+X",
+          mac: "Command+Shift+X",
         },
         description: "Activate / deactivate Bias Noticer shades",
       },

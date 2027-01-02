@@ -6,7 +6,7 @@
 
 [![Live](https://img.shields.io/badge/demo-jonbailey.xyz%2Fbias-noticer-111111)](https://jonbailey.xyz/bias-noticer/)
 [![Store](https://img.shields.io/badge/store-Chrome%20Web%20Store-1a1a1a)](https://chromewebstore.google.com/detail/bias-noticer/fomgclbljaghhlnnemplpobaipegkkfc)
-[![Version](https://img.shields.io/badge/version-2.1.3-1a1a1a)](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest)
+[![Version](https://img.shields.io/badge/version-2.1.4-1a1a1a)](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest)
 
 Privacy-first Chrome / Chromium extension that acts like critical-reading sunglasses: it highlights **rhetorical techniques** and framing choices in news and long-form writing. It never censors a page, never sells your data, and never hands down a partisan "bias score."
 
@@ -91,7 +91,7 @@ Store version lags GitHub until a human uploads the next zip. We cannot auto-pub
 
 ### From GitHub Release
 
-1. Open the latest [**Release**](https://github.com/Pitchfork-and-Torch/bias-noticer/releases) and download **`bias-noticer-chrome-mv3.zip`**.
+1. Open the latest [**Release**](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest) and download **`bias-noticer-<version>-chrome.zip`** from its Assets.
 2. Unzip to a permanent folder (Chrome needs the folder to stay put).
 3. Go to `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
 4. Enable **Developer mode**.
@@ -104,6 +104,7 @@ Store version lags GitHub until a human uploads the next zip. We cannot auto-pub
 ```bash
 git clone https://github.com/Pitchfork-and-Torch/bias-noticer.git
 cd bias-noticer
+# Node.js 22 or newer
 npm install
 npm run build
 ```
@@ -114,10 +115,12 @@ Load unpacked from `.output/chrome-mv3`.
 
 | Keys | Action |
 |------|--------|
-| `Ctrl+Shift+B` | Put on / take off shades |
+| `Ctrl+Shift+X` | Put on / take off shades |
 | `Ctrl+Shift+Y` | Open side panel (also: popup → **Panel**) |
 | `Alt+[` / `Alt+]` | Previous / next signal |
 | `Alt+R` | Local reader extract |
+
+On macOS, use `⌘` in place of `Ctrl`. You can change the first two shortcuts at `chrome://extensions/shortcuts`, for example if another extension already uses one.
 
 ---
 
@@ -132,12 +135,16 @@ Load unpacked from `.output/chrome-mv3`.
 ## Development
 
 ```bash
+# Node.js 22 or newer
 npm install
-npm run dev      # WXT + HMR
+npm run dev      # WXT + HMR. Load .output/chrome-mv3-dev yourself.
 npm run build    # production MV3
 npm run compile  # tsc --noEmit
+npm run validate # smoke and regression checks
 npm run zip      # packaged zip via WXT
 ```
+
+CI runs `compile`, `validate`, and `build` on every pull request. Publishing a GitHub release tagged `v<version>` attaches the built zip to that release.
 
 Stack: **WXT · TypeScript · React · Tailwind · Mozilla Readability**.
 

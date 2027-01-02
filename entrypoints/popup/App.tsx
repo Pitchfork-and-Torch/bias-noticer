@@ -287,7 +287,7 @@ export function PopupApp() {
         </button>
       </div>
       <p className="mb-3 text-[10px] leading-snug text-slate-500">
-        <strong>Ctrl+Shift+Y</strong> side panel · <strong>Ctrl+Shift+B</strong>{" "}
+        <strong>Ctrl+Shift+Y</strong> side panel · <strong>Ctrl+Shift+X</strong>{" "}
         shades · paywalled pages: Reader / Research paste (no bypass).
       </p>
 
@@ -446,7 +446,7 @@ export function PopupApp() {
             techniques and framing choices.
           </p>
           <p className="mt-2 text-[11px] text-slate-400">
-            Ctrl/⌘+Shift+B · Demo paints sample highlights · Alt+[ ] navigate
+            Ctrl/⌘+Shift+X · Demo paints sample highlights · Alt+[ ] navigate
           </p>
         </div>
       )}

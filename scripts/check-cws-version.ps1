@@ -2,7 +2,7 @@
 # Exit 0 always; writes JSON status for agents / CI.
 param(
   [string]$ExtensionId = "fomgclbljaghhlnnemplpobaipegkkfc",
-  [string]$ExpectedVersion = "2.1.3",
+  [string]$ExpectedVersion = "2.1.4",
   [string]$OutPath = ""
 )
 

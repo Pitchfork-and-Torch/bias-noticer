@@ -113,7 +113,7 @@ const RULES = [
   {
     type: "statistical_cherry_picking",
     pattern:
-      /\b(record high|skyrocketed|plummeted|unprecedented|soared \d+%|dropped \d+%)\b/i,
+      /\b(?:(record high|skyrocketed|plummeted|unprecedented)\b|(soared \d+%|dropped \d+%))/i,
   },
   {
     type: "whataboutism",
