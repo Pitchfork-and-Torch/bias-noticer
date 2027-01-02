@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+Permissions are unchanged.
+
+### Fixes
+- Local heuristics now match "undeniable" and "undeniably" on their own.
+- Local heuristics now match "soared 40%" and "dropped 12%" before spaces, punctuation, and the end of the text.
+
+### Build and release
+- Build tool upgraded to WXT 0.21 with Vite 8. Building requires Node.js 22 or newer. `npm run dev` no longer opens a browser.
+- CI builds the extension. Publishing a GitHub release attaches the built zip to it.
+- README and support page no longer promise a zip on the `v2.1.3` release, which has none.
+
 ## 2.1.3 - Labels and small fixes (2026-12-10)
 
 Patch on 2.1.2. Detection, permissions, and the letter-grade scale are unchanged.

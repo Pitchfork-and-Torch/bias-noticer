@@ -31,6 +31,7 @@ import { extractStructure } from "../lib/structure.ts";
 import { parseAuthorNames, journalistKey, hostFromUrl } from "../lib/site-cache.ts";
 import { runGoldHeuristicSuite } from "../lib/gold-examples.ts";
 import { countTypes } from "../lib/media-diet.ts";
+import { runHeuristicAnalysis } from "../lib/heuristics.ts";
 
 let failed = 0;
 function assert(cond, msg) {
@@ -431,6 +432,43 @@ for (const r of gold.results) {
 }
 assert(gold.total === 20, `gold bank is 20 examples (${gold.total})`);
 assert(gold.failed === 0, `gold suite all pass (${gold.passed}/${gold.total})`);
+
+// --- heuristic pattern regressions (exact spans from production rules) ---
+function heuristicSpans(text, type) {
+  return runHeuristicAnalysis(extract(text))
+    .instances.filter((i) => i.bias_type === type)
+    .map((i) => i.span_text);
+}
+
+function assertSpans(text, type, expected) {
+  const got = heuristicSpans(text, type);
+  assert(
+    JSON.stringify(got) === JSON.stringify(expected),
+    `heuristic ${type} on ${JSON.stringify(text)} -> ${JSON.stringify(got)}`
+  );
+}
+
+assertSpans("The harm is undeniable.", "unsubstantiated_claim", ["undeniable"]);
+assertSpans("The policy undeniably failed.", "unsubstantiated_claim", ["undeniably"]);
+assertSpans("Undeniably, the plan stalled.", "unsubstantiated_claim", ["Undeniably"]);
+assertSpans("It is undeniable that the plan stalled.", "unsubstantiated_claim", [
+  "It is undeniable",
+]);
+assertSpans("That claim is deniable.", "unsubstantiated_claim", []);
+assertSpans("The memo said undeniabl and undeniableness.", "unsubstantiated_claim", []);
+
+for (const span of ["soared 40%", "dropped 12%"]) {
+  for (const suffix of ["", " last week", ".", ", officials said", "!", "?", ")", '"', ";"]) {
+    assertSpans(`Prices ${span}${suffix}`, "statistical_cherry_picking", [span]);
+  }
+}
+assertSpans("Sales dropped 8% and costs soared 300%.", "statistical_cherry_picking", [
+  "dropped 8%",
+  "soared 300%",
+]);
+assertSpans("Prices rose 4% in March.", "statistical_cherry_picking", []);
+assertSpans("Prices hit a record high.", "statistical_cherry_picking", ["record high"]);
+assertSpans("Prices hit record highs.", "statistical_cherry_picking", []);
 
 if (failed) {
   console.error(`\n${failed} score/calibration assertion(s) failed`);

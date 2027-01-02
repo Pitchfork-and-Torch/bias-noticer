@@ -49,7 +49,7 @@ const RULES: Rule[] = [
   {
     type: "unsubstantiated_claim",
     pattern:
-      /\b(sources say|it is widely known|everyone knows|clearly|undeniabl[ye]|it is undeniable|without question|proves that)\b/gi,
+      /\b(sources say|it is widely known|everyone knows|clearly|undeniabl[ey]|it is undeniable|without question|proves that)\b/gi,
     severity: 2,
     confidence: 0.5,
     explanation: "Strong claim language may outrun cited evidence.",
@@ -109,8 +109,11 @@ const RULES: Rule[] = [
   },
   {
     type: "statistical_cherry_picking",
+    // A trailing \b after "%" only matches before a word character, so the
+    // percent alternatives end without one and keep matching before
+    // whitespace, punctuation, and end of text.
     pattern:
-      /\b(record high|skyrocketed|plummeted|unprecedented|soared \d+%|dropped \d+%)\b/gi,
+      /\b(?:(record high|skyrocketed|plummeted|unprecedented)\b|(soared \d+%|dropped \d+%))/gi,
     severity: 2,
     confidence: 0.45,
     explanation: "Dramatic stats may lack base rate or timeframe context.",

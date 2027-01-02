@@ -89,16 +89,6 @@ Source HTML for the poster: [`docs/assets/infographic-letter-grades.html`](docs/
 
 Store version lags GitHub until a human uploads the next zip. We cannot auto-publish CWS from this repo. See [`docs/store/CWS-DROP.md`](docs/store/CWS-DROP.md).
 
-### From GitHub Release
-
-1. Open the latest [**Release**](https://github.com/Pitchfork-and-Torch/bias-noticer/releases) and download **`bias-noticer-chrome-mv3.zip`**.
-2. Unzip to a permanent folder (Chrome needs the folder to stay put).
-3. Go to `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
-4. Enable **Developer mode**.
-5. Click **Load unpacked** → select the unzipped folder (the one that contains `manifest.json`).
-6. Pin **Bias Noticer** from the puzzle menu.
-7. Open Settings in the extension → paste your [xAI](https://console.x.ai/) API key (optional; heuristics work offline).
-
 ### From source
 
 ```bash
@@ -109,7 +99,21 @@ npm install
 npm run build
 ```
 
-Load unpacked from `.output/chrome-mv3`.
+1. Go to `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
+2. Enable **Developer mode**.
+3. Click **Load unpacked** → select `.output/chrome-mv3` (the folder that contains `manifest.json`). Keep that folder in place; Chrome loads the extension from it.
+4. Pin **Bias Noticer** from the puzzle menu.
+5. Open Settings in the extension → paste your [xAI](https://console.x.ai/) API key (optional; heuristics work offline).
+
+### From GitHub Release
+
+The `v2.1.3` release has no built extension zip. The "Source code (zip)" file GitHub adds to every release cannot be loaded into Chrome as-is. Until a newer release includes a built zip, use the Chrome Web Store or build from source above.
+
+Releases published after `v2.1.3` get a built zip named **`bias-noticer-<version>-chrome.zip`**, attached automatically a few minutes after the release is published.
+
+1. Open the latest [**Release**](https://github.com/Pitchfork-and-Torch/bias-noticer/releases) and download **`bias-noticer-<version>-chrome.zip`** from its Assets.
+2. Unzip to a permanent folder (Chrome needs the folder to stay put).
+3. Follow the steps under **From source**, selecting the unzipped folder (the one that contains `manifest.json`).
 
 ### Shortcuts
 
@@ -138,8 +142,11 @@ npm install
 npm run dev      # WXT + HMR. Load .output/chrome-mv3-dev yourself.
 npm run build    # production MV3
 npm run compile  # tsc --noEmit
+npm run validate # smoke and regression checks
 npm run zip      # packaged zip via WXT
 ```
+
+CI runs `compile`, `validate`, and `build` on every pull request. Publishing a GitHub release tagged `v<version>` attaches the built zip to that release.
 
 Stack: **WXT · TypeScript · React · Tailwind · Mozilla Readability**.
 

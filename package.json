@@ -40,7 +40,8 @@
     "wxt": "^0.21.5"
   },
   "overrides": {
-    "giget": "3.3.1"
+    "giget": "3.3.1",
+    "domutils": "^4.1.2"
   },
   "engines": {
     "node": ">=22"
