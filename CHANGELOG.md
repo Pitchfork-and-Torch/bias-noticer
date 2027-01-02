@@ -7,6 +7,7 @@ Permissions are unchanged.
 ### Fixes
 - Local heuristics now match "undeniable" and "undeniably" on their own.
 - Local heuristics now match "soared 40%" and "dropped 12%" before spaces, punctuation, and the end of the text.
+- Highlights now appear for every signal in a paragraph. Before, text after the first highlight in the same text run was skipped.
 
 ### Build and release
 - Build tool upgraded to WXT 0.21 with Vite 8. Building requires Node.js 22 or newer. `npm run dev` no longer opens a browser.

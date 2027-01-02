@@ -390,11 +390,7 @@ function buildTextMap(nodes: Text[]): {
   return { full, map };
 }
 
-function findInMap(
-  needle: string,
-  nodes: Text[],
-  usedRanges: Array<{ startKey: string; endKey: string }>
-): TextHit | null {
+function findInMap(needle: string, nodes: Text[]): TextHit | null {
   if (!needle || needle.length < 2 || !nodes.length) return null;
 
   const trySingle = (caseSensitive: boolean): TextHit | null => {
@@ -408,15 +404,12 @@ function findInMap(
         if (idx < 0) break;
         const start = { node, offset: idx };
         const end = { node, offset: idx + needle.length };
-        const key = pointKey(start) + "|" + pointKey(end);
-        if (!usedRanges.some((u) => u.startKey + "|" + u.endKey === key)) {
-          if (!rangeOverlapsHighlight(start, end)) {
-            return {
-              start,
-              end,
-              method: caseSensitive ? "exact" : "ci",
-            };
-          }
+        if (!rangeOverlapsHighlight(start, end)) {
+          return {
+            start,
+            end,
+            method: caseSensitive ? "exact" : "ci",
+          };
         }
         from = idx + 1;
       }
@@ -447,12 +440,7 @@ function findInMap(
     const endPoint = map[endIdx]!;
     // end offset is exclusive in Range API → +1 on same char if possible
     const end: TextPoint = advancePoint(endPoint);
-    const sk = pointKey(start);
-    const ek = pointKey(end);
-    if (
-      !usedRanges.some((u) => u.startKey === sk && u.endKey === ek) &&
-      !rangeOverlapsHighlight(start, end)
-    ) {
+    if (!rangeOverlapsHighlight(start, end)) {
       return { start, end, method: "normalized" };
     }
     searchFrom = idx + 1;
@@ -501,31 +489,10 @@ function fuzzyCandidates(text: string): string[] {
   return [...new Set(out)].sort((x, y) => y.length - x.length).slice(0, 12);
 }
 
-function pointKey(p: TextPoint): string {
-  return `${pathOf(p.node)}:${p.offset}`;
-}
-
 function advancePoint(p: TextPoint): TextPoint {
   const len = (p.node.nodeValue || "").length;
   if (p.offset + 1 <= len) return { node: p.node, offset: p.offset + 1 };
   return p;
-}
-
-function pathOf(node: Node): string {
-  const parts: string[] = [];
-  let n: Node | null = node;
-  while (n && n !== document.body && parts.length < 14) {
-    if (n.nodeType === Node.ELEMENT_NODE) {
-      const el = n as Element;
-      const parent = el.parentElement;
-      const idx = parent ? Array.from(parent.children).indexOf(el) : 0;
-      parts.push(`${el.tagName.toLowerCase()}[${idx}]`);
-    } else {
-      parts.push("t");
-    }
-    n = n.parentNode;
-  }
-  return parts.reverse().join(">");
 }
 
 function rangeOverlapsHighlight(start: TextPoint, end: TextPoint): boolean {
@@ -646,8 +613,7 @@ export class HighlightManager {
     ensureHighlightStyles(opts);
     clearHighlights();
 
-    const nodes = collectTextNodes();
-    const used: Array<{ startKey: string; endKey: string }> = [];
+    let nodes = collectTextNodes();
     let applied = 0;
     let fuzzy = 0;
     let multiNode = 0;
@@ -664,7 +630,7 @@ export class HighlightManager {
         missed.push(inst.id);
         continue;
       }
-      const hit = findInMap(needle, nodes, used);
+      const hit = findInMap(needle, nodes);
       if (!hit) {
         missed.push(inst.id);
         continue;
@@ -674,10 +640,10 @@ export class HighlightManager {
         missed.push(inst.id);
         continue;
       }
-      used.push({
-        startKey: pointKey(hit.start),
-        endKey: pointKey(hit.end),
-      });
+      // Wrapping splits the text node, so the text after the new mark lives
+      // in a node the earlier list does not hold. Collecting again also drops
+      // text that is already wrapped.
+      nodes = collectTextNodes();
       applied++;
       if (hit.method === "fuzzy") fuzzy++;
       if (hit.start.node !== hit.end.node || hit.method === "normalized") {
