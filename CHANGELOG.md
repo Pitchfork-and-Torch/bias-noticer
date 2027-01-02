@@ -1,18 +1,23 @@
 # Changelog
 
-## Unreleased
+## 2.1.4 - Heuristics, tooltips, and shortcut (2027-01-02)
 
-Permissions are unchanged.
+Patch on 2.1.3. Permissions and the letter-grade scale are unchanged.
 
 ### Fixes
 - Local heuristics now match "undeniable" and "undeniably" on their own.
 - Local heuristics now match "soared 40%" and "dropped 12%" before spaces, punctuation, and the end of the text.
 - Highlights now appear for every signal in a paragraph. Before, text after the first highlight in the same text run was skipped.
+- Hovering or focusing a highlight shows its tooltip again. The tooltip follows the page while scrolling and closes with Escape.
+- The default shortcut for turning shades on and off is now `Ctrl+Shift+X` (`⌘+Shift+X` on macOS). Chrome reserves the old `Ctrl+Shift+B` for the bookmarks bar and never assigned it.
 
 ### Build and release
 - Build tool upgraded to WXT 0.21 with Vite 8. Building requires Node.js 22 or newer. `npm run dev` no longer opens a browser.
 - CI builds the extension. Publishing a GitHub release attaches the built zip to it.
-- README and support page no longer promise a zip on the `v2.1.3` release, which has none.
+- README and support page name the zip attached to each release.
+
+### Version
+- `package.json`, the in-app label, the README badge, this changelog, and the site labels say **2.1.4**.
 
 ## 2.1.3 - Labels and small fixes (2026-12-10)
 

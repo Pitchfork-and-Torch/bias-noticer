@@ -11,7 +11,7 @@
  * - Single-node: Range.surroundContents when safe
  * - Multi-node: extractContents → mark → insertNode
  * - Collision: skip if range intersects an existing .bn-highlight
- * - Marks use createElement + textContent patterns; tooltips escape HTML
+ * - Marks and tooltips use createElement + textContent
  *
  * Never mutates React fiber props - only DOM text under content roots.
  * Content script pairs this with a debounced MutationObserver for SPA re-renders.
@@ -165,6 +165,7 @@ export function ensureHighlightStyles(opts: HighlightOptions): void {
   }
   .bn-tooltip {
     position: fixed;
+    box-sizing: border-box;
     z-index: 2147483646;
     max-width: 320px;
     padding: 10px 12px;
@@ -820,46 +821,94 @@ export function ensureNavChip(
 }
 
 export function createTooltipController() {
-  let tip = document.getElementById("bn-tooltip") as HTMLElement | null;
-  if (!tip) {
-    tip = document.createElement("div");
-    tip.id = "bn-tooltip";
-    tip.className = "bn-tooltip bn-ui";
-    tip.setAttribute("role", "tooltip");
-    document.documentElement.appendChild(tip);
-  }
-
+  let tip: HTMLElement | null = null;
+  let anchor: HTMLElement | null = null;
   let hideTimer: number | undefined;
   let showTimer: number | undefined;
 
-  const hide = () => {
-    tip?.classList.remove("bn-visible");
+  // clearHighlights() removes the tooltip element on every repaint, so it is
+  // created on demand and re-attached whenever it has left the document.
+  const ensureTip = (): HTMLElement => {
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "bn-tooltip";
+      tip.className = "bn-tooltip bn-ui";
+      tip.setAttribute("role", "tooltip");
+    }
+    if (!tip.isConnected) {
+      tip.classList.remove("bn-visible");
+      document.documentElement.appendChild(tip);
+    }
+    return tip;
   };
 
-  const showFor = (
+  const position = () => {
+    if (!tip || !anchor) return;
+    if (!tip.isConnected || !anchor.isConnected) {
+      hide();
+      return;
+    }
+    const rect = anchor.getBoundingClientRect();
+    const tipW = tip.offsetWidth;
+    const tipH = tip.offsetHeight;
+    let left = rect.left + rect.width / 2 - tipW / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - tipW - 8));
+    let top = rect.bottom + 8;
+    if (top + tipH > window.innerHeight - 8) {
+      top = rect.top - 8 - tipH;
+    }
+    tip.style.left = `${left}px`;
+    tip.style.top = `${Math.max(8, top)}px`;
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Escape") hide();
+  };
+
+  const hide = () => {
+    window.clearTimeout(hideTimer);
+    window.clearTimeout(showTimer);
+    tip?.classList.remove("bn-visible");
+    anchor = null;
+    window.removeEventListener("scroll", position, true);
+    window.removeEventListener("resize", position);
+    window.removeEventListener("keydown", onKeyDown, true);
+  };
+
+  const line = (text: string, className?: string) => {
+    const div = document.createElement("div");
+    if (className) div.className = className;
+    div.textContent = text;
+    return div;
+  };
+
+  const show = (
     mark: HTMLElement,
     explanation: string,
     typeLabel: string,
     meta: string
   ) => {
-    if (!tip) return;
-    tip.innerHTML = `
-      <div class="bn-tip-type" style="--bn-color:${mark.style.getPropertyValue("--bn-color") || "#0ea5e9"}">${typeLabel}</div>
-      <div>${escapeHtml(explanation)}</div>
-      <div class="bn-tip-meta">${escapeHtml(meta)} · click for details · Alt+[ ] navigate</div>
-    `;
-    const rect = mark.getBoundingClientRect();
-    const tipW = 300;
-    let left = rect.left + rect.width / 2 - tipW / 2;
-    left = Math.max(8, Math.min(left, window.innerWidth - tipW - 8));
-    let top = rect.bottom + 8;
-    if (top + 120 > window.innerHeight) {
-      top = rect.top - 8 - 100;
-    }
-    tip.style.left = `${left}px`;
-    tip.style.top = `${Math.max(8, top)}px`;
-    tip.style.width = `${tipW}px`;
-    tip.classList.add("bn-visible");
+    if (!mark.isConnected) return;
+    const el = ensureTip();
+    const type = line(typeLabel, "bn-tip-type");
+    type.style.setProperty(
+      "--bn-color",
+      mark.style.getPropertyValue("--bn-color") || "#0ea5e9"
+    );
+    el.replaceChildren(
+      type,
+      line(explanation),
+      line(`${meta} · click for details · Alt+[ ] navigate`, "bn-tip-meta")
+    );
+    el.style.width = `${Math.min(300, window.innerWidth - 16)}px`;
+    anchor = mark;
+    position();
+    el.classList.add("bn-visible");
+    // Follow the mark while the page scrolls, including the smooth scroll
+    // that keyboard navigation starts just before focusing it.
+    window.addEventListener("scroll", position, { capture: true, passive: true });
+    window.addEventListener("resize", position);
+    window.addEventListener("keydown", onKeyDown, true);
   };
 
   return {
@@ -873,22 +922,15 @@ export function createTooltipController() {
       window.clearTimeout(hideTimer);
       window.clearTimeout(showTimer);
       showTimer = window.setTimeout(
-        () => showFor(mark, explanation, typeLabel, meta),
+        () => show(mark, explanation, typeLabel, meta),
         delay
       );
     },
     scheduleHide(delay = 120) {
       window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
       hideTimer = window.setTimeout(hide, delay);
     },
     hide,
   };
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }

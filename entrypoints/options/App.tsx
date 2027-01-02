@@ -1032,7 +1032,7 @@ function Onboarding({ onDone }: { onDone: () => void }) {
   const steps = [
     {
       title: "Put on the shades",
-      body: 'Open a news or long-form article, click the Bias Noticer icon, and hit "Put on shades" - or press Ctrl/⌘+Shift+B. Watch the subtle scanline reveal as signals paint onto the page.',
+      body: 'Open a news or long-form article, click the Bias Noticer icon, and hit "Put on shades" - or press Ctrl/⌘+Shift+X. Watch the subtle scanline reveal as signals paint onto the page.',
     },
     {
       title: "Pin for daily use",

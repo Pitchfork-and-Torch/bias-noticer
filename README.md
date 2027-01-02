@@ -6,7 +6,7 @@
 
 [![Live](https://img.shields.io/badge/demo-jonbailey.xyz%2Fbias-noticer-111111)](https://jonbailey.xyz/bias-noticer/)
 [![Store](https://img.shields.io/badge/store-Chrome%20Web%20Store-1a1a1a)](https://chromewebstore.google.com/detail/bias-noticer/fomgclbljaghhlnnemplpobaipegkkfc)
-[![Version](https://img.shields.io/badge/version-2.1.3-1a1a1a)](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest)
+[![Version](https://img.shields.io/badge/version-2.1.4-1a1a1a)](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest)
 
 Privacy-first Chrome / Chromium extension that acts like critical-reading sunglasses: it highlights **rhetorical techniques** and framing choices in news and long-form writing. It never censors a page, never sells your data, and never hands down a partisan "bias score."
 
@@ -89,6 +89,16 @@ Source HTML for the poster: [`docs/assets/infographic-letter-grades.html`](docs/
 
 Store version lags GitHub until a human uploads the next zip. We cannot auto-publish CWS from this repo. See [`docs/store/CWS-DROP.md`](docs/store/CWS-DROP.md).
 
+### From GitHub Release
+
+1. Open the latest [**Release**](https://github.com/Pitchfork-and-Torch/bias-noticer/releases/latest) and download **`bias-noticer-<version>-chrome.zip`** from its Assets.
+2. Unzip to a permanent folder (Chrome needs the folder to stay put).
+3. Go to `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
+4. Enable **Developer mode**.
+5. Click **Load unpacked** → select the unzipped folder (the one that contains `manifest.json`).
+6. Pin **Bias Noticer** from the puzzle menu.
+7. Open Settings in the extension → paste your [xAI](https://console.x.ai/) API key (optional; heuristics work offline).
+
 ### From source
 
 ```bash
@@ -99,30 +109,18 @@ npm install
 npm run build
 ```
 
-1. Go to `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
-2. Enable **Developer mode**.
-3. Click **Load unpacked** → select `.output/chrome-mv3` (the folder that contains `manifest.json`). Keep that folder in place; Chrome loads the extension from it.
-4. Pin **Bias Noticer** from the puzzle menu.
-5. Open Settings in the extension → paste your [xAI](https://console.x.ai/) API key (optional; heuristics work offline).
-
-### From GitHub Release
-
-The `v2.1.3` release has no built extension zip. The "Source code (zip)" file GitHub adds to every release cannot be loaded into Chrome as-is. Until a newer release includes a built zip, use the Chrome Web Store or build from source above.
-
-Releases published after `v2.1.3` get a built zip named **`bias-noticer-<version>-chrome.zip`**, attached automatically a few minutes after the release is published.
-
-1. Open the latest [**Release**](https://github.com/Pitchfork-and-Torch/bias-noticer/releases) and download **`bias-noticer-<version>-chrome.zip`** from its Assets.
-2. Unzip to a permanent folder (Chrome needs the folder to stay put).
-3. Follow the steps under **From source**, selecting the unzipped folder (the one that contains `manifest.json`).
+Load unpacked from `.output/chrome-mv3`.
 
 ### Shortcuts
 
 | Keys | Action |
 |------|--------|
-| `Ctrl+Shift+B` | Put on / take off shades |
+| `Ctrl+Shift+X` | Put on / take off shades |
 | `Ctrl+Shift+Y` | Open side panel (also: popup → **Panel**) |
 | `Alt+[` / `Alt+]` | Previous / next signal |
 | `Alt+R` | Local reader extract |
+
+On macOS, use `⌘` in place of `Ctrl`. You can change the first two shortcuts at `chrome://extensions/shortcuts`, for example if another extension already uses one.
 
 ---
 

@@ -92,6 +92,7 @@ export default defineContentScript({
 
     function paint(analysis: BiasAnalysis) {
       currentAnalysis = analysis;
+      tooltip.hide();
       // Prefer highlighting inside reader body when open
       const { applied, missed, fuzzy, multiNode } = applyHighlights(
         analysis.instances,
@@ -315,6 +316,7 @@ export default defineContentScript({
           else {
             currentAnalysis = null;
             activeInstanceId = null;
+            tooltip.hide();
             clearHighlights();
           }
           sendResponse({ ok: true, data: true });
